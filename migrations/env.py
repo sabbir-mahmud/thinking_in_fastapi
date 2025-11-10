@@ -5,6 +5,7 @@ from sqlalchemy import engine_from_config, pool
 from sqlmodel import SQLModel
 
 from src.configs.config import Config
+from src.modules.users.models import User
 
 DB_URI = Config.DB_URI
 
