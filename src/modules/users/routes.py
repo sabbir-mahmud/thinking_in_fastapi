@@ -1,4 +1,4 @@
-from fastapi import APIRouter, BackgroundTasks, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from src.db.main import get_session
@@ -19,4 +19,13 @@ async def register_user(
     session: AsyncSession = Depends(get_session),
 ):
     user = await user_service.create_user(_data, session)
-    return user
+    if user:
+        return {
+            "status_code": status.HTTP_201_CREATED,
+            "message": "Registration successfully!",
+        }
+
+    raise HTTPException(
+        status_code=status.HTTP_400_BAD_REQUEST,
+        detail="Failed to register!",
+    )
